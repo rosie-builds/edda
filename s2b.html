@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css?v=3"><link rel="stylesheet" href="s2.css?v=1">
+<style>
+.citem{display:flex;gap:10px;padding:11px 18px;border-bottom:1px solid var(--line)}
+.citem img{width:66px;height:66px;border-radius:11px;object-fit:cover;flex:0 0 66px;background:var(--soft)}
+.citem .in{flex:1;min-width:0}
+.citem .in b{font-size:12px;font-weight:900;line-height:1.4;display:block;height:34px;overflow:hidden}
+.citem .in span.v{font-size:10px;font-weight:700;opacity:.5;display:block;margin-top:1px}
+.citem .bt{display:flex;align-items:center;justify-content:space-between;margin-top:5px}
+.citem .pr{font-size:13.5px;font-weight:900}
+.stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:9px;overflow:hidden;height:28px;background:#fff}
+.stepper i{width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-style:normal}
+.stepper i svg{width:13px;height:13px;stroke-width:2.6}
+.stepper b{width:24px;text-align:center;font-size:12px;font-weight:900}
+.coupon{display:flex;gap:7px;margin:10px 18px 0}
+.coupon .inp{flex:1;height:42px;border:1px dashed #C7CED8;border-radius:10px;display:flex;align-items:center;gap:7px;padding:0 11px;font-size:11px;font-weight:800;color:#79828E;background:#FAFBFC}
+.coupon .go{width:74px;height:42px;border-radius:10px;background:var(--ink);color:var(--yel);display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:900}
+.sum{margin:10px 18px 0;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.sum .l{display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-bottom:7px;opacity:.85}
+.sum .l.tot{border-top:1px dashed #CFD6DF;padding-top:9px;margin-bottom:0;font-size:12.5px;opacity:1}
+.sum .l.tot b{font-size:17px;font-weight:900}
+.bbar{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:11px 18px 22px}
+.bbar .cta{height:50px;border-radius:13px;background:var(--ink);color:var(--yel);display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:900}
+.bbar .n{text-align:center;font-size:9.5px;font-weight:700;opacity:.45;margin-top:7px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:2px 18px 10px}
+.top h2{font-size:19px;font-weight:900;letter-spacing:-.4px}
+.top .sub{font-size:10.5px;font-weight:700;opacity:.45;margin-top:2px}
+.top .act{font-size:11.5px;font-weight:900;color:#D33A3A}
+.ib{width:35px;height:35px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center}
+.steps{display:flex;align-items:center;gap:6px;padding:0 18px 10px}
+.steps .s{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:900;opacity:.35}
+.steps .s.on{opacity:1}
+.steps .s i{width:17px;height:17px;border-radius:50%;background:#E3E7EC;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:9px}
+.steps .s.on i{background:var(--ink);color:var(--yel)}
+.steps .d{flex:1;height:1px;background:#E3E7EC}
+.card{margin:0 18px 9px;border:1px solid var(--line);border-radius:13px;padding:11px 13px}
+.card .h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.card .h b{font-size:12px;font-weight:900;display:flex;align-items:center;gap:6px}
+.card .h b svg{width:15px;height:15px}
+.card .h a{font-size:10px;font-weight:900;opacity:.6}
+.card .ad{font-size:11px;font-weight:700;line-height:1.6;opacity:.7}
+.slots{display:flex;gap:6px}
+.slots .s{flex:1;border:1px solid var(--line);border-radius:9px;padding:6px 3px;text-align:center;font-size:10px;font-weight:800;line-height:1.35}
+.slots .s.on{border-color:var(--ink);background:#FFF9E0;font-weight:900}
+.pay{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid #F1F3F6}
+.pay:last-child{border-bottom:none}
+.pay .rd{width:18px;height:18px;border-radius:50%;border:1.8px solid #C7CED8;flex:0 0 18px}
+.pay.on .rd{border-color:var(--ink);background:var(--ink);box-shadow:inset 0 0 0 3px #fff}
+.pay .tx{flex:1}
+.pay .tx b{font-size:11.5px;font-weight:900;display:block}
+.pay .tx span{font-size:9.5px;font-weight:700;opacity:.45}
+.pay .lg{font-size:9px;font-weight:900;background:var(--yel);padding:3px 6px;border-radius:5px}
+.tot{display:flex;align-items:center;justify-content:space-between;padding:9px 18px 0;font-size:11.5px;font-weight:800}
+.tot b{font-size:17px;font-weight:900}
+/* chat */
+.chat{position:absolute;left:0;right:0;top:44px;bottom:0;background:#F6F7F9;display:flex;flex-direction:column;overflow:hidden}
+.ch{display:flex;align-items:center;gap:10px;padding:2px 18px 10px;background:#fff;border-bottom:1px solid var(--line)}
+.ch .av{width:38px;height:38px;border-radius:11px;background:var(--ink);color:var(--yel);display:flex;align-items:center;justify-content:center;flex:0 0 38px}
+.ch .av svg{width:20px;height:20px}
+.ch b{font-size:13.5px;font-weight:900;display:block}
+.ch span{font-size:9.5px;font-weight:800;color:#17864A;display:flex;align-items:center;gap:4px}
+.ch span:before{content:"";width:6px;height:6px;border-radius:50%;background:#17864A}
+.msgs{flex:1 1 auto;width:100%;padding:12px 16px 0;overflow:hidden}
+.row{margin-bottom:9px;width:100%;box-sizing:border-box}
+.row.me{text-align:left}
+.row.bot{text-align:right}
+.msg{display:inline-block;max-width:258px;text-align:right;padding:9px 12px;border-radius:14px;font-size:11.5px;font-weight:700;line-height:1.65;vertical-align:top}
+.msg.bot{background:#fff;border:1px solid var(--line);border-bottom-right-radius:5px}
+.msg.me{background:var(--ink);color:#fff;border-bottom-left-radius:5px}
+.msg .hd{display:flex;align-items:center;gap:5px;font-size:9.5px;font-weight:900;color:#9A7B00;margin-bottom:3px}
+.msg .hd svg{width:12px;height:12px}
+.mini{display:inline-block;width:258px;text-align:right;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:9px}
+.mini .p{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #F1F3F6}
+.mini .p:last-child{border-bottom:none;padding-bottom:0}
+.mini img{width:36px;height:36px;border-radius:8px;object-fit:cover;flex:0 0 36px}
+.mini b{font-size:10.5px;font-weight:900;display:block;line-height:1.3}
+.mini span{font-size:10px;font-weight:900}
+.mini .ad{margin-inline-start:auto;width:23px;height:23px;border-radius:7px;background:var(--ink);color:var(--yel);display:flex;align-items:center;justify-content:center;flex:0 0 23px}
+.mini .ad svg{width:12px;height:12px;stroke-width:2.8}
+.quick{display:flex;gap:6px;padding:0 16px 8px}
+.quick span{font-size:9.5px;font-weight:900;background:#fff;border:1px solid var(--line);padding:6px 9px;border-radius:15px;white-space:nowrap}
+.inbar{display:flex;align-items:center;gap:8px;padding:0 16px 14px}
+.inbar .f{flex:1;height:42px;border-radius:21px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;padding:0 14px;font-size:11px;font-weight:700;color:#98A0AB}
+.inbar .send{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--yel);display:flex;align-items:center;justify-content:center;flex:0 0 42px}
+.inbar .send svg{width:17px;height:17px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 2v3"/><rect x="4" y="6" width="16" height="12" rx="4"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/><path d="M9.5 15.5h5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4L12 22l-9-9V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.4"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M1 3h13v13H1z"/><path d="M14 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/></symbol>
+<symbol id="i-loc" viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="11" r="2.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2.5"/><path d="M1 10h22"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-1.9-.6-3.5-2.1-4.6-3.8-.5-.8-.9-1.7-.8-2.4 0-.5.3-1.1.7-1.4.2-.2.4-.2.6-.2h.4c.2 0 .3.1.5.5l.6 1.4c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .6.5.9 1.3 1.6 2.2 2.1.3.1.4.1.6-.1l.6-.7c.2-.2.3-.2.5-.1l1.5.7c.2.1.3.2.3.3 0 .2 0 .9-.2 1.5z"/></symbol>
+</defs></svg>
+
+<!-- 4 CART -->
+<div class="screen">
+  <div class="sb" style="direction:ltr;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 24px;height:44px;flex:0 0 44px;color:#14171C"><span style="font-family:Arial,Helvetica,sans-serif;font-size:13.5px;font-weight:700;color:#14171C">9:41</span><span class="ic" style="display:flex;gap:6px;align-items:center;color:#14171C"><span class="bar"><i></i><i></i><i></i><i></i></span><span style="font-family:Arial,Helvetica,sans-serif;font-size:10.5px;font-weight:800">5G</span><span class="batt"></span></span></div>
+  <div class="content" style="padding-bottom:92px">
+    <div class="top"><div><h2>السلة</h2><div class="sub">3 أدوات · التوصيل 60 ج.م</div></div><span class="act">حذف الكل</span></div>
+    <div class="citem"><img src="img/drillB1.jpg"><div class="in"><b>شنيور لاسلكي 18 فولت + 2 بطارية</b><span class="v">BOSCH · مع شنطة عدة</span>
+      <div class="bt"><div class="pr">3,450 <span style="font-size:9.5px;opacity:.55">ج.م</span></div><div class="stepper"><i><svg class="i"><use href="#i-minus"/></svg></i><b>1</b><i><svg class="i"><use href="#i-plus"/></svg></i></div></div></div></div>
+    <div class="citem"><img src="img/wrench1.jpg"><div class="in"><b>طقم مفاتيح 12 قطعة كروم فاناديوم</b><span class="v">STANLEY · مقاس 8–19 مم</span>
+      <div class="bt"><div class="pr">1,290 <span style="font-size:9.5px;opacity:.55">ج.م</span></div><div class="stepper"><i><svg class="i"><use href="#i-minus"/></svg></i><b>1</b><i><svg class="i"><use href="#i-plus"/></svg></i></div></div></div></div>
+    <div class="citem" style="border-bottom:none"><img src="img/screwdriver1.jpg"><div class="in"><b>طقم مفكات 6 قطع معزول 1000 فولت</b><span class="v">توتال · للتوصيلات الكهربائية</span>
+      <div class="bt"><div class="pr">460 <span style="font-size:9.5px;opacity:.55">ج.م</span></div><div class="stepper"><i><svg class="i"><use href="#i-minus"/></svg></i><b>2</b><i><svg class="i"><use href="#i-plus"/></svg></i></div></div></div></div>
+    <div class="coupon"><div class="inp"><svg class="i" style="width:14px;height:14px"><use href="#i-tag"/></svg>كود خصم</div><div class="go">تطبيق</div></div>
+    <div class="sum"><div class="l"><span>المجموع الفرعي</span><b>5,660 ج.م</b></div>
+      <div class="l"><span>التوصيل</span><b>60 ج.م</b></div>
+      <div class="l"><span>خصم كود WARSHA10</span><b style="color:#146C43">-566 ج.م</b></div>
+      <div class="l tot"><span>الإجمالي</span><b>5,154 ج.م</b></div></div>
+  </div>
+  <div class="bbar"><div class="cta"><svg class="i" style="width:17px;height:17px"><use href="#i-truck"/></svg>إتمام الطلب · 5,154 ج.م</div><div class="n">الدفع عند الاستلام متاح · ضمان استبدال 14 يوم</div></div>
+</div>
+
+<!-- 5 CHECKOUT -->
+<div class="screen">
+  <div class="sb" style="direction:ltr;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 24px;height:44px;flex:0 0 44px;color:#14171C"><span style="font-family:Arial,Helvetica,sans-serif;font-size:13.5px;font-weight:700;color:#14171C">9:41</span><span class="ic" style="display:flex;gap:6px;align-items:center;color:#14171C"><span class="bar"><i></i><i></i><i></i><i></i></span><span style="font-family:Arial,Helvetica,sans-serif;font-size:10.5px;font-weight:800">5G</span><span class="batt"></span></span></div>
+  <div class="content" style="padding-bottom:86px">
+    <div class="top"><div style="display:flex;align-items:center;gap:9px"><div class="ib"><svg class="i"><use href="#i-back"/></svg></div><div><h2 style="font-size:17px">إتمام الطلب</h2><div class="sub">الخطوة 2 من 3</div></div></div></div>
+    <div class="steps"><div class="s on"><i>1</i>العنوان</div><div class="d"></div><div class="s on"><i>2</i>الدفع</div><div class="d"></div><div class="s"><i>3</i>التأكيد</div></div>
+    <div class="card"><div class="h"><b><svg class="i"><use href="#i-loc"/></svg>عنوان التوصيل</b><a>تغيير</a></div>
+      <div class="ad">المعادي · شارع 9، عمارة 22، الدور 3، شقة 7<br>المستلم: محمد ع. · 0100 000 0000</div></div>
+    <div class="card"><div class="h"><b><svg class="i"><use href="#i-clock"/></svg>ميعاد التوصيل</b><a>الخميس 17 ديسمبر</a></div>
+      <div class="slots"><div class="s on">10 ص – 2 م</div><div class="s">2 م – 6 م</div><div class="s">6 م – 9 م</div></div></div>
+    <div class="card"><div class="h"><b><svg class="i"><use href="#i-card"/></svg>طريقة الدفع</b></div>
+      <div class="pay on"><span class="rd"></span><div class="tx"><b>كاش عند الاستلام</b><span>تدفع للمندوب بعد فتح الشنطة</span></div><span class="lg">الأكثر استخدامًا</span></div>
+      <div class="pay"><span class="rd"></span><div class="tx"><b>فودافون كاش</b><span>خصم 2% على الإجمالي</span></div></div>
+      <div class="pay"><span class="rd"></span><div class="tx"><b>إنستاباي</b><span>تحويل فوري من أي بنك</span></div></div>
+      <div class="pay"><span class="rd"></span><div class="tx"><b>بطاقة بنكية</b><span>فيزا / ماستركارد</span></div></div></div>
+    <div class="tot"><span>الإجمالي</span><b>5,154 <small style="font-size:10px;opacity:.55">ج.م</small></b></div>
+  </div>
+  <div class="bbar"><div class="cta">تأكيد الطلب</div><div class="n">أدوات أصلية بفاتورة ضريبية · ضمان الوكيل</div></div>
+</div>
+
+<!-- 6 AI CHAT -->
+<div class="screen">
+  <div class="sb" style="direction:ltr;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 24px;height:44px;flex:0 0 44px;color:#14171C"><span style="font-family:Arial,Helvetica,sans-serif;font-size:13.5px;font-weight:700;color:#14171C">9:41</span><span class="ic" style="display:flex;gap:6px;align-items:center;color:#14171C"><span class="bar"><i></i><i></i><i></i><i></i></span><span style="font-family:Arial,Helvetica,sans-serif;font-size:10.5px;font-weight:800">5G</span><span class="batt"></span></span></div>
+  <div class="chat">
+    <div class="ch"><div class="av"><svg class="i"><use href="#i-bot"/></svg></div>
+      <div><b>مساعد عِدّة</b><span>متصل · يرد في ثواني</span></div>
+      <div class="ib" style="margin-inline-start:auto"><svg class="i" style="width:16px;height:16px"><use href="#i-x"/></svg></div></div>
+    <div class="msgs">
+      <div class="row bot"><div class="msg bot"><div class="hd"><svg class="i"><use href="#i-spark"/></svg>مساعد عِدّة</div>أهلًا بيك 👋 قولّي بتشتغل في إيه وميزانيتك كام، وأنا أرشحلك الأدوات المناسبة.</div></div>
+      <div class="row me"><div class="msg me">عايز عدة تتحمل شغل حديد، ميزانيتي 1,500 جنيه</div></div>
+      <div class="row bot"><div class="msg bot"><div class="hd"><svg class="i"><use href="#i-spark"/></svg>مساعد عِدّة</div>لشغل الحديد أنصحك بكروم فاناديوم. دي أفضل اختيارين في ميزانيتك:</div></div>
+      <div class="row bot"><div class="mini">
+        <div class="p"><img src="img/wrench1.jpg"><div><b>طقم مفاتيح 12 قطعة</b><span>1,290 ج.م</span></div><div class="ad"><svg class="i"><use href="#i-plus"/></svg></div></div>
+        <div class="p"><img src="img/screwdriver1.jpg"><div><b>طقم مفكات معزول</b><span>460 ج.م</span></div><div class="ad"><svg class="i"><use href="#i-plus"/></svg></div></div>
+      </div></div>
+      <div class="row me"><div class="msg me">ضيف الطقم الأول للسلة</div></div>
+      <div class="row bot"><div class="msg bot"><div class="hd"><svg class="i"><use href="#i-spark"/></svg>مساعد عِدّة</div>تم ✅ طقم المفاتيح في السلة. تحب أضيف معاه شنطة عدة بخصم 15%؟</div></div>
+    </div>
+    <div class="quick"><span>شاكوش في حدود 600</span><span>شنيور + بطاريات</span><span>الضمان كام؟</span></div>
+    <div class="inbar"><div class="send"><svg class="i"><use href="#i-send"/></svg></div><div class="f">اكتب طلبك أو اسأل عن أداة...</div></div>
+  </div>
+</div>
+</body></html>
